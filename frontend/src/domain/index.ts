@@ -18,6 +18,11 @@ import * as report from './report'
 import * as handover from './handover'
 import * as alert from './alert'
 import * as bundle from './bundle'
+import * as metermodel from './metermodel'
+import * as meterchange from './meterchange'
+import * as rollover from './rollover'
+import * as consumption from './consumption'
+import * as supplement from './supplement'
 
 const DOMAINS = {
   area,
@@ -40,6 +45,11 @@ const DOMAINS = {
   handover,
   alert,
   bundle,
+  metermodel,
+  meterchange,
+  rollover,
+  consumption,
+  supplement,
 }
 
 export function domainFor(key: string) {

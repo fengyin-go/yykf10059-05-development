@@ -123,7 +123,15 @@ let cache: Record<string, EntryRow[]> | null = null
 async function ensureCache(): Promise<Record<string, EntryRow[]>> {
   if (cache) return cache
   try {
-    const stored = await idbGet(ENTRIES_STORE, 'entries') as Record<string, EntryRow[]> | undefined
+    const storedRaw = await idbGet(ENTRIES_STORE, 'entries') as
+      | Record<string, unknown>
+      | { key: string; value: Record<string, EntryRow[]> }
+      | undefined
+    // persistCache 以 { key: 'entries', value: <模块表> } 的包装记录落盘，这里先解包；
+    // 兼容历史上直接写入模块表的记录形态。
+    const stored = storedRaw && typeof storedRaw === 'object' && 'value' in storedRaw
+      ? (storedRaw as { value: Record<string, EntryRow[]> }).value
+      : (storedRaw as Record<string, EntryRow[]> | undefined)
     if (stored && Object.keys(stored).length > 0) {
       cache = { ...clone(SEED_ROWS), ...stored }
     } else {

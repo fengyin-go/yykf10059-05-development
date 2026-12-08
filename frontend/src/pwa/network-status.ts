@@ -56,6 +56,7 @@ import {
   updateQueueItem,
 } from '@/data/local-store'
 import { moduleMeta, createEntrySync, runActionSync } from '@/api/local-service'
+import { rebuildCurrentLedger } from '@/api/settlement'
 
 let syncInProgress = false
 let syncTimer: ReturnType<typeof setTimeout> | null = null
@@ -116,6 +117,14 @@ export async function triggerSync(): Promise<{ synced: number; failed: number }>
           lastError: err instanceof Error ? err.message : '同步失败',
         })
       }
+    }
+
+    // 队列回放完成（含恢复联网）后，按现场抄表顺序重算耗量台账；
+    // 迟到底数依据现场时刻/顺序落回原区间，不会被当成下一班的新用量。
+    try {
+      await rebuildCurrentLedger()
+    } catch (error) {
+      console.warn('联网后耗量重算失败', error)
     }
 
     if (navigator.onLine) {

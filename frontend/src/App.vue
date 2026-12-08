@@ -9,6 +9,9 @@
         <RouterLink to="/dashboard" class="nav-item nav-highlight">
           巡检看板
         </RouterLink>
+        <RouterLink to="/settlement" class="nav-item nav-settlement" data-testid="nav-settlement">
+          耗量结算台
+        </RouterLink>
         <RouterLink v-for="item in navModules" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
         </RouterLink>
@@ -45,6 +48,11 @@ const navModules = [
   { label: "设备清册", path: "/equipment" },
   { label: "签到记录", path: "/checkin" },
   { label: "读数抄表", path: "/reading" },
+  { label: "表计型号", path: "/metermodel" },
+  { label: "换表登记", path: "/meterchange" },
+  { label: "回绕登记", path: "/rollover" },
+  { label: "耗量台账", path: "/consumption" },
+  { label: "差额补报", path: "/supplement" },
   { label: "缺陷登记", path: "/defect" },
   { label: "现场拍照", path: "/photo" },
   { label: "温度记录", path: "/temp" },
@@ -83,6 +91,16 @@ const statusText = computed(() => {
   background: rgba(37, 99, 235, 0.08);
   border-left: 3px solid #2563eb;
   font-weight: 600;
+}
+.nav-settlement {
+  background: #dce9cc;
+  color: #163e32 !important;
+  font-weight: 700;
+  border-left: 3px solid #173c32;
+}
+.nav-settlement.router-link-active {
+  background: #173c32 !important;
+  color: #fff !important;
 }
 .nav-divider {
   height: 1px;

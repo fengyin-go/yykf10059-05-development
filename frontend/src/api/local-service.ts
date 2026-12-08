@@ -2,6 +2,7 @@ import { MODULE_BY_KEY } from '@/data/modules'
 import { allRows, listRows, resetRows, saveRows, enqueueOffline, allRowsSync } from '@/data/local-store'
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult, PatrolProgress } from '@/data/types'
 import { domainFor } from '@/domain'
+import { approveChange, approveModel, rebuildCurrentLedger } from './settlement'
 
 // 会写进数据的「往回走」动作
 const NEGATIVE_ACTIONS = ['撤回', '撤销', '作废', '拒绝', '驳回', '停用', '忽略', '下线', '回滚']
@@ -71,6 +72,21 @@ export async function runAction(key: string, id: number, action: string): Promis
   const next = [...rows]
   next[index] = updated
   await saveRows(key, next)
+
+  // 耗量核算联动：通用工作台里执行型号/凭据核准或回绕登记后，按同一套口径重算台账。
+  // 联动失败不回滚状态流转，结算台会展示可重试的核算结果。
+  try {
+    if (key === 'metermodel' && action === '核准折算规则') {
+      await approveModel(Number(id), '工作台核准')
+    } else if (key === 'meterchange' && action === '核准换表凭据') {
+      await approveChange(Number(id), '工作台核准')
+    } else if (key === 'rollover' && action === '登记回绕') {
+      await rebuildCurrentLedger()
+    }
+  } catch (error) {
+    console.warn('耗量核算联动失败', error)
+  }
+
   return { ok: true, message: `${meta.entity}已${action}，当前状态「${target}」` }
 }
 

@@ -53,6 +53,10 @@
           <strong>巡检看板</strong>
           <span>跨模块进度监控与告警</span>
         </a>
+        <a href="/settlement" class="quick-link-card quick-link-feature" data-testid="overview-settlement">
+          <strong>耗量结算台</strong>
+          <span>回绕核算 · 换表拆分 · 台账回写 · 日报复算 · 差额补报</span>
+        </a>
         <a href="/sync" class="quick-link-card">
           <strong>离线同步</strong>
           <span>管理离线队列与网络状态</span>
@@ -84,12 +88,14 @@ const modules = ref<{ name: string; created: number; pending: number; abnormal: 
 function getModulePath(name: string): string {
   const map: Record<string, string> = {
     '巡检区域': '/area', '巡检路线': '/route', '设备清册': '/equipment', '签到记录': '/checkin',
-    '读数抄表': '/reading', '缺陷登记': '/defect', '现场拍照': '/photo', '温度记录': '/temp',
+    '读数抄表': '/reading', '表计型号': '/metermodel', '换表登记': '/meterchange', '回绕登记': '/rollover',
+    '耗量台账': '/consumption', '差额补报': '/supplement',
+    '缺陷登记': '/defect', '现场拍照': '/photo', '温度记录': '/temp',
     '振动检测': '/vibration', '润滑记录': '/lubrication', '清洁记录': '/clean', '备件核对': '/spare',
     '工具借还': '/tool', '随手笔记': '/note', '离线草稿': '/draft', '日志复核': '/review',
     '巡检日报': '/report', '班次交接': '/handover', '告警推送': '/alert', '巡检汇总': '/bundle',
   }
-  return map[name] || '/'
+  return map[name] || '/settlement'
 }
 
 onMounted(() => {
@@ -120,6 +126,8 @@ onMounted(() => {
 .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .quick-link-card { display: block; padding: 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; text-decoration: none; transition: border-color 0.2s; }
 .quick-link-card:hover { border-color: #2563eb; }
+.quick-link-feature { border-color: #708c70; background: #f4f8f1; }
+.quick-link-feature strong { color: #163e32; }
 .quick-link-card strong { display: block; color: #1f2937; font-size: 15px; margin-bottom: 4px; }
 .quick-link-card span { color: #6b7280; font-size: 13px; }
 .page-foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid #e5e7eb; color: #9ca3af; font-size: 13px; }
